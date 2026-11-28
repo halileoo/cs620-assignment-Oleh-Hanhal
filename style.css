@@ -1,0 +1,106 @@
+:root {
+  --paper: #ffffff;
+  --desk: #e4e0d6;
+  --ink: #1f3a5f;
+  --line: #1f3a5f;
+  --soft: #c9c4b6;
+  --active: #1f3a5f;
+  --on-active: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: stretch;
+  width: 72px;
+  padding: 14px 0;
+  align-items: center;
+  background: var(--paper);
+  border: 2px solid var(--line);
+}
+
+button {
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 20px/1 inherit;
+  cursor: pointer;
+}
+button:hover { background: #eef1f6; }
+button:disabled { opacity: .35; cursor: default; }
+button.active { background: var(--active); color: var(--on-active); }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #d9822b;
+  outline-offset: 2px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.box {
+  display: flex;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  padding: 8px 14px;
+}
+.size-box { flex: 1; flex-direction: column; justify-content: center; gap: 2px; }
+.color-box, .stamp-box { align-items: center; gap: 12px; font-size: 22px; }
+.box[hidden] { display: none; }
+
+input[type="range"] { width: 100%; margin: 0; accent-color: var(--ink); }
+.range-labels { display: flex; justify-content: space-between; font-size: 18px; }
+output { font-size: 14px; align-self: center; font-variant-numeric: tabular-nums; }
+input[type="color"] { width: 54px; height: 36px; padding: 2px; border: 1px solid var(--soft); background: var(--paper); }
+input[type="color"]:disabled { opacity: .35; }
+select { height: 36px; border: 1px solid var(--soft); background: var(--paper); color: var(--ink); font-size: 16px; }
+
+canvas {
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+@media (max-width: 560px) {
+  body { padding: 8px; gap: 8px; }
+  .sidebar { width: 58px; }
+  .controls { flex-wrap: wrap; }
+}

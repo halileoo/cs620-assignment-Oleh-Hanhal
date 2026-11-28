@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sketchpad</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13'%3E%E2%9C%8F%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="sidebar" aria-label="Drawing tools">
+    <button type="button" class="tool active" data-tool="draw" title="Draw (D)">D</button>
+    <button type="button" class="tool" data-tool="erase" title="Erase (E)">E</button>
+    <button type="button" id="undo" title="Undo (Ctrl+Z)">&#8634;</button>
+    <button type="button" id="clean" title="Clean canvas (C)">C</button>
+    <button type="button" class="tool" data-tool="stamp" title="Stamp (S)">S</button>
+  </nav>
+
+  <div class="content">
+    <div class="controls">
+      <label class="box size-box">
+        <span class="sr-only">Brush size</span>
+        <input type="range" id="size" min="1" max="80" value="6">
+        <span class="range-labels"><span>min</span><output id="sizeOut">6</output><span>max</span></span>
+      </label>
+
+      <label class="box color-box">
+        <span>color</span>
+        <input type="color" id="color" value="#1f3a5f">
+      </label>
+
+      <label class="box stamp-box" id="stampField" hidden>
+        <span>stamp</span>
+        <select id="stampShape">
+          <option value="star">Star</option>
+          <option value="heart">Heart</option>
+          <option value="triangle">Triangle</option>
+          <option value="circle">Circle</option>
+          <option value="cross">Cross</option>
+        </select>
+      </label>
+    </div>
+
+    <canvas id="board" width="900" height="800" aria-label="Drawing canvas"></canvas>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
